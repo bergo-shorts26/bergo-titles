@@ -153,16 +153,13 @@
   .sketch .vign{position:absolute;inset:0;background:radial-gradient(120% 90% at 78% 45%,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 100%)}
   .sketch .face{
     position:absolute;
-    left:4%;top:16%;width:33%;height:74%;
-    border-radius:46% 46% 40% 40%;
-    background:linear-gradient(160deg,#c9a789,#8d6a52 70%,#5d4433);
-    box-shadow:inset -10px -12px 26px rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.45);
-    opacity:.95;
-  }
-  .sketch .face::after{
-    content:"";
-    position:absolute;inset:26% 18% auto 18%;height:9px;border-radius:9px;
-    background:rgba(20,10,5,.55);
+    left:5%;top:16%;width:33%;height:66%;
+    border-radius:12px;
+    background:repeating-linear-gradient(45deg,#3b302a,#3b302a 7px,#332923 7px,#332923 14px);
+    border:1px dashed #7a6656;
+    display:flex;align-items:center;justify-content:center;
+    color:#b8a191;font-size:12px;font-weight:700;
+    letter-spacing:.5px;
   }
   .sketch .hook{
     position:absolute;
@@ -192,8 +189,8 @@
     display:inline-block;
   }
   .sketch .tag{
-    position:absolute;left:4%;bottom:5%;
-    font-size:9px;color:#cfc7d2;background:rgba(0,0,0,.5);
+    position:absolute;left:4%;top:5%;
+    font-size:9px;color:#cfc7d2;background:rgba(0,0,0,.45);
     padding:2px 6px;border-radius:4px;
   }
   .kv{display:flex;gap:8px;font-size:14px;margin-bottom:6px;align-items:flex-start}
@@ -240,7 +237,7 @@
 </section>
 
 <section id="thumbsSec">
-  <div class="head"><h2>أفكار ثامبنيل</h2><span class="n">٥ أفكار</span><div class="bar"></div></div>
+  <div class="head"><h2>أفكار ثامبنيل</h2><span class="n">خمس أفكار</span><div class="bar"></div></div>
   <div id="thumbs"></div>
 </section>
 
@@ -544,10 +541,10 @@ function render(idea){
     var sk=document.createElement("div"); sk.className="sketch";
     var bg=document.createElement("div"); bg.className="bg";
     bg.style.background="linear-gradient(135deg,"+tint[0]+","+tint[1]+")";
-    var face=document.createElement("div"); face.className="face";
+    var face=document.createElement("div"); face.className="face"; face.textContent="وشك هنا";
     var hook=document.createElement("div"); hook.className="hook"; hook.textContent=t.hook;
     var sub=document.createElement("div"); sub.className="sub2"; sub.textContent=t.sub;
-    var tag=document.createElement("div"); tag.className="tag"; tag.textContent="سكتش للتكوين";
+    var tag=document.createElement("div"); tag.className="tag"; tag.textContent="سكتش التكوين";
     var vg=document.createElement("div"); vg.className="vign";
     sk.appendChild(bg); sk.appendChild(vg); sk.appendChild(face); sk.appendChild(hook); sk.appendChild(sub); sk.appendChild(tag);
     card.appendChild(sk);
