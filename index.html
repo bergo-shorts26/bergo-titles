@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111013">
+<title>بيرجو | عناوين وثامبنيل</title>
+<style>
+  :root{
+    --bg:#0f0e11;
+    --card:#19171d;
+    --card2:#211e26;
+    --line:#2e2a34;
+    --txt:#f3efe9;
+    --dim:#a49daa;
+    --gold:#e8b45a;
+    --gold2:#c98f2e;
+    --teal:#2c5a5a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+    line-height:1.6;
+    padding:18px 14px 60px;
+    max-width:620px;
+    margin:0 auto;
+  }
+  header{text-align:center;margin-bottom:16px}
+  .logo{
+    display:inline-block;
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:.5px;
+    color:var(--gold);
+    border:1px solid #3a3240;
+    border-radius:999px;
+    padding:3px 12px;
+    margin-bottom:10px;
+  }
+  h1{font-size:26px;margin:0 0 6px;font-weight:800}
+  h1 span{color:var(--gold)}
+  .sub{color:var(--dim);font-size:14px;margin:0}
+  .box{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:14px;
+    margin-top:16px;
+  }
+  label{display:block;font-size:14px;color:var(--dim);margin-bottom:8px}
+  textarea{
+    width:100%;
+    min-height:86px;
+    background:var(--card2);
+    color:var(--txt);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px;
+    font-size:16px;
+    font-family:inherit;
+    line-height:1.5;
+    resize:vertical;
+    outline:none;
+  }
+  textarea:focus{border-color:var(--gold2)}
+  .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{
+    background:#232028;
+    border:1px solid var(--line);
+    color:var(--dim);
+    border-radius:999px;
+    padding:6px 12px;
+    font-size:13px;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .chip:active{background:#2c2833}
+  .go{
+    display:block;
+    width:100%;
+    margin-top:12px;
+    background:linear-gradient(180deg,#f0bf68,#c98f2e);
+    color:#1a1206;
+    border:0;
+    border-radius:13px;
+    padding:15px;
+    font-size:18px;
+    font-weight:800;
+    font-family:inherit;
+    cursor:pointer;
+    box-shadow:0 6px 0 #7d5715;
+  }
+  .go:active{transform:translateY(3px);box-shadow:0 3px 0 #7d5715}
+  .err{color:#ff9b8a;font-size:14px;margin-top:10px;display:none}
+  section{margin-top:26px;display:none}
+  section.on{display:block}
+  .head{
+    display:flex;align-items:center;gap:8px;
+    margin-bottom:12px;
+  }
+  .head h2{font-size:19px;margin:0;font-weight:800}
+  .head .n{color:var(--dim);font-size:13px;font-weight:400}
+  .head .bar{flex:1;height:1px;background:var(--line)}
+  .t{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:13px;
+    padding:13px 14px;
+    margin-bottom:9px;
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .t .num{
+    color:var(--gold);
+    font-weight:800;
+    font-size:13px;
+    min-width:18px;
+    padding-top:3px;
+  }
+  .t .txt{flex:1;font-size:17px;font-weight:600;line-height:1.5}
+  .copy{
+    background:#26222c;
+    border:1px solid var(--line);
+    color:var(--dim);
+    border-radius:9px;
+    padding:5px 9px;
+    font-size:12px;
+    font-family:inherit;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .copy.done{color:#8ee6a4;border-color:#2f5a3a}
+  .thumb{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:15px;
+    padding:12px;
+    margin-bottom:14px;
+  }
+  .sketch{
+    position:relative;
+    aspect-ratio:16/9;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid #35313c;
+    margin-bottom:11px;
+  }
+  .sketch .bg{position:absolute;inset:0}
+  .sketch .vign{position:absolute;inset:0;background:radial-gradient(120% 90% at 78% 45%,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 100%)}
+  .sketch .face{
+    position:absolute;
+    left:4%;top:16%;width:33%;height:74%;
+    border-radius:46% 46% 40% 40%;
+    background:linear-gradient(160deg,#c9a789,#8d6a52 70%,#5d4433);
+    box-shadow:inset -10px -12px 26px rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.45);
+    opacity:.95;
+  }
+  .sketch .face::after{
+    content:"";
+    position:absolute;inset:26% 18% auto 18%;height:9px;border-radius:9px;
+    background:rgba(20,10,5,.55);
+  }
+  .sketch .hook{
+    position:absolute;
+    right:5%;top:50%;
+    transform:translateY(-50%);
+    width:58%;
+    font-size:clamp(19px,7.4vw,30px);
+    font-weight:900;
+    line-height:1.05;
+    color:#fff6e2;
+    text-shadow:
+      0 2px 0 #7a5210,
+      0 4px 0 #5e3d0a,
+      0 6px 12px rgba(0,0,0,.85),
+      0 0 1px #000;
+    letter-spacing:-.5px;
+  }
+  .sketch .sub2{
+    position:absolute;
+    right:5%;bottom:7%;
+    width:58%;
+    font-size:clamp(9px,3vw,12px);
+    color:#e9dfcd;
+    background:rgba(0,0,0,.45);
+    border-radius:5px;
+    padding:2px 6px;
+    display:inline-block;
+  }
+  .sketch .tag{
+    position:absolute;left:4%;bottom:5%;
+    font-size:9px;color:#cfc7d2;background:rgba(0,0,0,.5);
+    padding:2px 6px;border-radius:4px;
+  }
+  .kv{display:flex;gap:8px;font-size:14px;margin-bottom:6px;align-items:flex-start}
+  .kv b{color:var(--gold);font-weight:700;min-width:74px;flex-shrink:0}
+  .kv span{color:#ded8e2;flex:1}
+  .why{
+    margin-top:8px;
+    font-size:13px;
+    color:var(--dim);
+    border-right:2px solid #3a3240;
+    padding-right:9px;
+  }
+  footer{
+    margin-top:34px;
+    text-align:center;
+    color:#6f6878;
+    font-size:12px;
+    line-height:1.9;
+  }
+  .spinner{display:none;text-align:center;color:var(--dim);font-size:14px;margin-top:14px}
+  .spinner.on{display:block}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BERGO</div>
+  <h1>عناوين و<span>ثامبنيل</span></h1>
+  <p class="sub">اكتب فكرة الفيديو، وطلعلك عناوين جين زي وخمس أفكار ثامبنيل جاهزة.</p>
+</header>
+
+<div class="box">
+  <label for="idea">فكرة الفيديو أو الموضوع</label>
+  <textarea id="idea" placeholder="مثال: رياكت على شباب بيروحوا برنامج جواز عشان يلاقوا عروسة"></textarea>
+  <div class="examples" id="examples"></div>
+  <button class="go" id="go">طلعلي العناوين والثامبنيل</button>
+  <div class="err" id="err">اكتب الفكرة الأول.</div>
+  <div class="spinner" id="spinner">بجهز...</div>
+</div>
+
+<section id="titlesSec">
+  <div class="head"><h2>عناوين</h2><span class="n" id="tCount"></span><div class="bar"></div></div>
+  <div id="titles"></div>
+</section>
+
+<section id="thumbsSec">
+  <div class="head"><h2>أفكار ثامبنيل</h2><span class="n">٥ أفكار</span><div class="bar"></div></div>
+  <div id="thumbs"></div>
+</section>
+
+<footer>
+  نسخة أولى · بتشتغل من غير نت ولا حساب<br>
+  العناوين والثامبنيل اقتراحات تتظبط على الفيديو نفسه
+</footer>
+
+<script>
+/* ============ vocabulary ============ */
+var CATS = [
+  {
+    id:"dating",
+    kw:["جواز","جوز","حب","ارتباط","عروسة","عريس","خطوبة","مشاعر","قسمة","قوة الحب","حبيب","حبيبة","مراته","نصيب","تزوج","dating","تندر","tinder"],
+    typeNoun:["الرجالة","البنات","الشباب"],
+    people:["الشباب","البنات","الناس"],
+    acts:["رايحين يدوروا على جواز في التلفزيون","بيدوروا على حب قدام الكاميرا","بيقولوا الحب مش موجود وبعدين يقدموا في برنامج","بيتعاركوا على حد بيحبهم","بيوعدوا بعض قدام الكاميرا وبعدها بيسيبوا بعض"],
+    goals:["حد يحبهم","يلاقوا نصيبهم","حد يختارهم","حد يفضل معاهم"],
+    quotes:["أنا مش محتاج حد","الحب مش موجود","أنا عايز حد يفهمني","الجواز ده كلام فاضي"],
+    things:["الجواز","الحب","الارتباط"],
+    scene:"غرفة معيشة دافية، كنبة، إضاءة طبيعية من الشباك",
+    prop:"تليفزيون صغير شغال على البرنامج",
+    tint:["#4a3a33","#241c1a"]
+  },
+  {
+    id:"tiktok",
+    kw:["تيك توك","تيكتوك","تيكتوكرز","تيك توكرز","تريند","ترندات","ريلز","شورتس","كريتور","محتوى","انستا","انستجرام","فولو","views","تريند"],
+    typeNoun:["التيك توكرز","الكريتورز","الناس"],
+    people:["التيك توكرز","الكريتورز","الناس"],
+    acts:["بيتصوروا وهم بيعملوا أي حاجة","بيصوروا نفسهم وهما نايمين","بيقلدوا ترندات ملهاش معنى","بيتكلموا في الكاميرا كأنهم بيفهموا"],
+    goals:["فولو","لايك","حد يشوفهم","يترندوا"],
+    quotes:["أنا كونتنت كريتور","ده مش ترند ده أسلوب حياة","أنا بشتغل على المحتوى"],
+    things:["المحتوى","الترند","السوشيال"],
+    scene:"أوضة بإضاءة عادية، حيطة فاتحة، شوية فوضى طبيعية",
+    prop:"موبايل بإيد حد بيصور",
+    tint:["#33384a","#1a1c26"]
+  },
+  {
+    id:"food",
+    kw:["أكل","اكل","طبخ","مطبخ","مطعم","برجر","فراخ","لحمة","كشري","فطار","غدا","عشا","قهوة","حلويات","أكلات"],
+    typeNoun:["الناس","الأكلجية","الطباخين"],
+    people:["الناس","الأكلجية","الولاد"],
+    acts:["بيصرفوا كل فلوسهم على الأكل","بيطبخوا حاجات مش طبيعية","بيصوروا الأكل قبل ما ياكلوه","بيقولوا إنهم بيعملوا دايت وبياكلوا ورا"],
+    goals:["أكلة حلوة","حد يطبخ لهم","ياكلوا براحتهم"],
+    quotes:["أنا مش بكل كتير","ده آخر أكل","أنا في دايت"],
+    things:["الأكل","الطبخ","المطاعم"],
+    scene:"مطبخ بيت حقيقي، ترابيزة خشب، إضاءة دافية",
+    prop:"طبق أكل حقيقي وسخن",
+    tint:["#4d3a26","#231a12"]
+  },
+  {
+    id:"gym",
+    kw:["جيم","رياضة","تمرين","حديد","عضلات","دايت","بروتين","كارديو","فتنس","جيمنج"],
+    typeNoun:["الشباب","الولاد","الناس"],
+    people:["الشباب","الولاد","الناس"],
+    acts:["بيروحوا الجيم شهر وبيختفوا","بيتكلموا عن التمرين أكتر ما بيتمرنوا","بيشربوا بروتين وبعدين ياكلوا حاجة تانية","بيصوروا نفسهم في المراية كل يوم"],
+    goals:["جسم حلو","حد يشوف العضلات","يبقوا جاهزين للصيف"],
+    quotes:["أنا بقالي سنة في الجيم","ده كارديو بس","أنا بحسب الماكروز"],
+    things:["الجيم","التمرين","الجسم"],
+    scene:"جيم حقيقي، دُمبلز ورا، إضاءة بيضاء عادية",
+    prop:"علبة بروتين أو شيك",
+    tint:["#2e3a3a","#171d1d"]
+  },
+  {
+    id:"money",
+    kw:["فلوس","شغل","بيزنس","مشروع","سعر","أسعار","اسعار","اقتصاد","دولار","راتب","تجارة","استثمار","فريلانس","job"],
+    typeNoun:["الناس","الشباب","الرجالة"],
+    people:["الشباب","الناس","الولاد"],
+    acts:["بيقولوا بيشتغلوا أونلاين وهما نايمين","بيتكلموا عن مشاريع ومفيش حاجة","بيصرفوا كل الراتب في أول أسبوع","بيشرحوا لك بيزنس وهو لسه بيبدأ"],
+    goals:["فلوس","دخل تاني","حد يشتري منهم"],
+    quotes:["أنا مش محتاج شغل","أنا بشتغل أونلاين","ده استثمار مش مصروف"],
+    things:["الفلوس","الشغل","المشاريع"],
+    scene:"مكتب في البيت، لابتوب مفتوح، إضاءة من الشباك",
+    prop:"فواتير أو كاش على الترابيزة",
+    tint:["#3a3a2c","#1c1c15"]
+  },
+  {
+    id:"family",
+    kw:["عيلة","اهل","أهل","ماما","بابا","امي","أمي","ابويا","أبويا","اخويا","أخويا","خالتي","عمتي","بيت","جواز","قرايب"],
+    typeNoun:["الناس","العيل","الأهل"],
+    people:["الناس","القرايب","الأهل"],
+    acts:["بيتكلموا في حاجة تانية خالص","بيسألوا أسئلة ملهاش آخر","بيتدخلوا في كل حاجة","بيتصلوا في أوقات غريبة"],
+    goals:["حد يسيبهم في حالهم","يفهموا","يخلصوا الكلام"],
+    quotes:["إحنا بنقول كده لمصلحتك","وانت لسه صغير","كلنا بنحبك"],
+    things:["العيلة","البيت","الكلام"],
+    scene:"صالون البيت، كنبة، إضاءة دافية",
+    prop:"فنجان شاي",
+    tint:["#453430","#1f1716"]
+  },
+  {
+    id:"study",
+    kw:["دراسة","مذاكرة","امتحان","امتحانات","جامعة","مدرسة","ثانوية","كلية","شغل ودراسة","مذاكرة"],
+    typeNoun:["الطلبة","الولاد","الناس"],
+    people:["الطلبة","الولاد","الناس"],
+    acts:["بيذاكروا آخر ليلة","بيقولوا خلصت وأنا لسه في أول صفحة","بيشتروا كتب ومش بيفتحوها","بيذاكروا وهم على التليفون"],
+    goals:["درجات","حد ينجحهم","يخلصوا"],
+    quotes:["أنا ذاكرت","ده ملخص صغير","أنا مش محتاج أذاكر"],
+    things:["المذاكرة","الامتحانات","الدراسة"],
+    scene:"مكتب بمذاكرة وكتب، إضاءة لمبة واحدة",
+    prop:"ورقة امتحان أو ملخص",
+    tint:["#33303f","#18161f"]
+  },
+  {
+    id:"travel",
+    kw:["سفر","مطار","سفرية","رحلة","فندق","بحر","مصيف","اجازة","أجازة","سياحة","فيزا"],
+    typeNoun:["الناس","المسافرين","الشباب"],
+    people:["الناس","الشباب","المسافرين"],
+    acts:["بيصرفوا كل فلوسهم على السفر","بيصوروا المطار أكتر من المكان","بيرجعوا تعبانين أكتر ما راحوا","بيخططوا لرحلة سنة ومش بيروحوا"],
+    goals:["يسافروا","إجازة حقيقية","يهربوا"],
+    quotes:["أنا محتاج إجازة","ده آخر سفر","أنا مش بحب السفر"],
+    things:["السفر","الإجازة","المصيف"],
+    scene:"شارع أو مطار حقيقي، شنطة جنب",
+    prop:"شنطة سفر مفتوحة",
+    tint:["#2c3f4a","#151e24"]
+  }
+];
+
+var GENERIC = {
+  typeNoun:["الناس","الولاد","الشباب"],
+  people:["الناس","الولاد","الشباب"],
+  acts:["بيعملوا الحاجة دي كل يوم","بيتكلموا عنها كأنها حاجة كبيرة","بيقولوا إنها عادية وهما مش قادرين","بيتصوروا وهم بيعملوها"],
+  goals:["حد يشوفهم","حاجة تانية","يفضلوا كده"],
+  quotes:["ده عادي","أنا بعمل كده كل يوم","مفيش حاجة غريبة"],
+  things:["الموضوع ده","الحكاية دي","الكلام ده"],
+  scene:"مكان حقيقي قريب من الموضوع، إضاءة طبيعية",
+  prop:"حاجة حقيقية من الموضوع نفسه",
+  tint:["#3a3330","#1b1716"]
+};
+
+var HOOKS = ["اتجننوا خلاص","مش طبيعي","بجد كده؟","وصلنا لإيه","ده مش حقيقي","خلاص كفاية","شوف ده","مفيش فايدة","الحقيقة","مستحيل"];
+var VERDICTS = ["اتجننوا كلهم","بقوا حاجة تانية","مش طبيعيين","زودوها خلاص"];
+var EXPRS = [
+  "وشك متفاجئ وعينك مفتوحة على الآخر، إيدك على بقه",
+  "ضحكة مصدومة، نص ضحكة ونص صدمة، عينك على الكاميرا",
+  "وشك جدي وباين عليه الزهق، بصّة على جنب",
+  "وشك متضايق وباين إنك شوفت حاجة مش منطقية",
+  "وشك مركز ومبتسم بصة صغيرة، كأنك بتقول \"شوفت؟\""
+];
+var LAYOUTS = [
+  "وشك على يمين الكادر بحجم كبير، والكلام على الشمال بحجم تقيل",
+  "وشك في النص والكلام فوقه سطرين، والكلام يغطي على الحيطة",
+  "وشك مالّي يمين الكادر لآخر الحدود، والكلام على الشمال بخط 3D تقيل"
+];
+
+/* ============ helpers ============ */
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){var t=seed>>>0;return function(){t+=0x6D2B79F5;var r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return ((r^r>>>14)>>>0)/4294967296;};}
+function pick(arr,r){return arr[Math.floor(r()*arr.length)%arr.length];}
+function shuffled(a,r){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function cleanIdea(raw){
+  var s = (raw||"").trim().replace(/[\u064B-\u065F\u0670]/g,"").replace(/\s+/g," ");
+  s = s.replace(/^(يا\s+)?(اعمل|اعملي|عايز|عاوز|محتاج|فكرتك عن|فكرة|فيديو)\s+/,"");
+  s = s.replace(/^(فيديو\s+)?(رياكت|react|رد فعل)\s+(على|علي|عن)\s+/i,"رياكت على ");
+  s = s.replace(/^(عن|على)\s+/,"");
+  s = s.replace(/[.!؟?،,]+$/,"");
+  return s.trim();
+}
+function shortIdea(s){
+  var w = s.split(" ");
+  if(w.length<=6) return s;
+  return w.slice(0,6).join(" ")+"..";
+}
+function detect(idea){
+  var best=null,bestScore=0;
+  for(var i=0;i<CATS.length;i++){
+    var c=CATS[i],sc=0;
+    for(var k=0;k<c.kw.length;k++){
+      if(idea.indexOf(c.kw[k])>-1){sc+= (c.kw[k].length>4?2:1);}
+    }
+    if(sc>bestScore){bestScore=sc;best=c;}
+  }
+  return best?best:GENERIC;
+}
+function pushUnique(arr,s){
+  s=(s||"").trim().replace(/\s+/g," ").replace(/\s+([.،])/g,"$1");
+  if(s && arr.indexOf(s)===-1) arr.push(s);
+}
+
+/* ============ titles ============ */
+function makeTitles(idea,cat,seed){
+  var r=rng(seed), out=[];
+  var p=shuffled(cat.people,r), ty=shuffled(cat.typeNoun,r), ac=shuffled(cat.acts,r),
+      go=shuffled(cat.goals,r), qu=shuffled(cat.quotes,r), th=shuffled(cat.things,r);
+  var tails=shuffled(["زاد اوي الفترة دي","بقى حاجة تانية خالص","مش بيتكسف خلاص","بقى بيظهر كتير الفترة الأخيرة","مش طبيعي خالص"],r);
+  var verdicts=shuffled(VERDICTS,r);
+
+  // his register: about a type of people / "الفترة دي"
+  pushUnique(out,"النوع ده من "+ty[0]+" "+tails[0]);
+  pushUnique(out,p[0]+" اللي "+ac[0]);
+  pushUnique(out,idea+" — وده اللي محدش بيقوله");
+  pushUnique(out,p[1]+" الفترة الأخيرة "+verdicts[0]);
+  pushUnique(out,"شوفوا "+p[2]+" بتعمل إيه عشان "+go[0]);
+  pushUnique(out,"اللي بيقولك \""+qu[0]+"\"");
+  pushUnique(out,idea+".. شوفوا الناس وصلت لإيه");
+  pushUnique(out,th[0]+" الفترة دي بقى شكله غريب");
+  pushUnique(out,"في ناس بتقول إن "+th[1]+" حاجة عادية");
+  pushUnique(out,"حاجة زي "+idea+" مش بتشوفها كل يوم");
+  pushUnique(out,"كل اللي بيعمل كده عشان "+go[1]+".. آخرهم إيه؟");
+
+  return out.slice(0,10);
+}
+
+/* ============ thumbnails ============ */
+function makeThumbs(idea,cat,seed){
+  var r=rng(seed^0x9e3779b9), short=shortIdea(idea), p=shuffled(cat.people,r), th=shuffled(cat.things,r);
+  var usedH={}, out=[];
+  var hookPool=[
+    p[0]+" "+pick(VERDICTS,r),
+    "النوع ده "+pick(["اتجنن","زاد اوي","بقى كتير"],r),
+    th[0]+" "+pick(["مش طبيعي","مش طبيعي خالص","مش منطقي"],r),
+    pick(["بجد كده؟","ده مش حقيقي","وصلنا لإيه"],r),
+    pick(["شوف ده","خلاص كفاية","مستحيل"],r)
+  ];
+  for(var i=0;i<5;i++){
+    var hook=hookPool[i];
+    if(usedH[hook]) hook=hookPool[(i+1)%5];
+    usedH[hook]=1;
+    var expr=EXPRS[i%EXPRS.length];
+    var layout=LAYOUTS[i%LAYOUTS.length];
+    var scene=cat.scene, prop=cat.prop;
+    if(i===3){ scene="نفس مكان الفيديو بس قريب من الكاميرا، خلفية مشوشة"; }
+    if(i===4){ prop="حاجة محددة من "+th[0]+" نفسه"; }
+    out.push({
+      hook:hook,
+      sub:short,
+      expr:expr,
+      scene:scene,
+      prop:prop,
+      layout:layout,
+      why:"نص تقيل قصير + وش حقيقي بتعبير واضح، من غير رسم ولا نيون. الفكرة كلها تتحس من الصورة لوحدها."
+    });
+  }
+  return out;
+}
+
+/* ============ render ============ */
+var EXAMPLES = [
+  "رياكت على شباب بيروحوا برنامج جواز عشان يلاقوا عروسة",
+  "تيك توكرز بيعملوا ترندات غريبة",
+  "الناس اللي بتصرف كل فلوسها على الأكل",
+  "الشباب اللي بيروحوا الجيم شهر وبعدين يختفوا"
+];
+
+var elIdea=document.getElementById("idea"),
+    elGo=document.getElementById("go"),
+    elErr=document.getElementById("err"),
+    elT=document.getElementById("titles"),
+    elTh=document.getElementById("thumbs"),
+    secT=document.getElementById("titlesSec"),
+    secTh=document.getElementById("thumbsSec"),
+    elTC=document.getElementById("tCount"),
+    elEx=document.getElementById("examples");
+
+function buildExamples(){
+  elEx.innerHTML="";
+  EXAMPLES.forEach(function(x){
+    var b=document.createElement("button");
+    b.className="chip"; b.type="button"; b.textContent=x;
+    b.onclick=function(){ elIdea.value=x; run(); };
+    elEx.appendChild(b);
+  });
+}
+
+function copyText(txt,btn){
+  function ok(){ btn.textContent="اتنسخ"; btn.classList.add("done"); setTimeout(function(){btn.textContent="نسخ";btn.classList.remove("done");},1600); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(ok,fallback);
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{document.execCommand("copy"); ok();}catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+
+function render(idea){
+  var cIdea=cleanIdea(idea);
+  var cat=detect(cIdea);
+  var seed=hash(cIdea);
+  var titles=makeTitles(cIdea,cat,seed);
+  var thumbs=makeThumbs(cIdea,cat,seed);
+
+  elT.innerHTML="";
+  elTC.textContent="("+titles.length+")";
+  titles.forEach(function(t,i){
+    var d=document.createElement("div"); d.className="t";
+    var n=document.createElement("div"); n.className="num"; n.textContent=(i+1)+".";
+    var x=document.createElement("div"); x.className="txt"; x.textContent=t;
+    var b=document.createElement("button"); b.className="copy"; b.type="button"; b.textContent="نسخ";
+    b.onclick=function(){ copyText(t,b); };
+    d.appendChild(n); d.appendChild(x); d.appendChild(b);
+    elT.appendChild(d);
+  });
+
+  elTh.innerHTML="";
+  var tint=cat.tint||["#3a3330","#1b1716"];
+  thumbs.forEach(function(t){
+    var card=document.createElement("div"); card.className="thumb";
+
+    var sk=document.createElement("div"); sk.className="sketch";
+    var bg=document.createElement("div"); bg.className="bg";
+    bg.style.background="linear-gradient(135deg,"+tint[0]+","+tint[1]+")";
+    var face=document.createElement("div"); face.className="face";
+    var hook=document.createElement("div"); hook.className="hook"; hook.textContent=t.hook;
+    var sub=document.createElement("div"); sub.className="sub2"; sub.textContent=t.sub;
+    var tag=document.createElement("div"); tag.className="tag"; tag.textContent="سكتش للتكوين";
+    var vg=document.createElement("div"); vg.className="vign";
+    sk.appendChild(bg); sk.appendChild(vg); sk.appendChild(face); sk.appendChild(hook); sk.appendChild(sub); sk.appendChild(tag);
+    card.appendChild(sk);
+
+    function kv(k,v){
+      var d=document.createElement("div"); d.className="kv";
+      var b=document.createElement("b"); b.textContent=k;
+      var s=document.createElement("span"); s.textContent=v;
+      d.appendChild(b); d.appendChild(s); card.appendChild(d);
+    }
+    kv("نص الثامبنيل", t.hook);
+    kv("تعبير الوش", t.expr);
+    kv("المكان", t.scene);
+    kv("الحاجة اللي في الكادر", t.prop);
+    kv("التكوين", t.layout);
+
+    var why=document.createElement("div"); why.className="why"; why.textContent=t.why;
+    card.appendChild(why);
+    elTh.appendChild(card);
+  });
+
+  secT.classList.add("on"); secTh.classList.add("on");
+  if(scrollOn) secT.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function run(){
+  var v=elIdea.value.trim();
+  if(!v){ elErr.style.display="block"; return; }
+  elErr.style.display="none";
+  scrollOn=true;
+  render(v);
+  try{ localStorage.setItem("bergo_last_idea",v); }catch(e){}
+  if(history.replaceState){ history.replaceState(null,"","?idea="+encodeURIComponent(v)); }
+}
+
+elGo.onclick=run;
+buildExamples();
+try{
+  var last=localStorage.getItem("bergo_last_idea");
+  if(last && !elIdea.value) elIdea.value=last;
+}catch(e){}
+
+var scrollOn=false;
+var qs=new URLSearchParams(location.search);
+if(qs.get("idea")){ elIdea.value=qs.get("idea"); render(qs.get("idea")); }
+</script>
+</body>
+</html>
