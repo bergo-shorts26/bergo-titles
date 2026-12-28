@@ -153,7 +153,6 @@
   .sketch .vign{position:absolute;inset:0;background:radial-gradient(120% 90% at 78% 45%,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 100%)}
   .sketch .face{
     position:absolute;
-    left:5%;top:16%;width:33%;height:66%;
     border-radius:12px;
     background:repeating-linear-gradient(45deg,#3b302a,#3b302a 7px,#332923 7px,#332923 14px);
     border:1px dashed #7a6656;
@@ -163,13 +162,11 @@
   }
   .sketch .hook{
     position:absolute;
-    right:5%;top:50%;
-    transform:translateY(-50%);
-    width:58%;
     font-size:clamp(19px,7.4vw,30px);
     font-weight:900;
     line-height:1.05;
     color:#fff6e2;
+    text-align:right;
     text-shadow:
       0 2px 0 #7a5210,
       0 4px 0 #5e3d0a,
@@ -179,20 +176,37 @@
   }
   .sketch .sub2{
     position:absolute;
-    right:5%;bottom:7%;
-    width:58%;
     font-size:clamp(9px,3vw,12px);
     color:#e9dfcd;
     background:rgba(0,0,0,.45);
     border-radius:5px;
     padding:2px 6px;
-    display:inline-block;
+    overflow:hidden;
+    max-height:2.6em;
   }
-  .sketch .tag{
-    position:absolute;left:4%;top:5%;
-    font-size:9px;color:#cfc7d2;background:rgba(0,0,0,.45);
-    padding:2px 6px;border-radius:4px;
+  .cap{
+    font-size:11px;color:#8d8595;margin:-4px 0 9px;
   }
+  /* l0: face right, text left, middle */
+  .sketch.l0 .face{right:5%;top:16%;width:33%;height:66%}
+  .sketch.l0 .hook{left:5%;top:50%;transform:translateY(-50%);width:56%}
+  .sketch.l0 .sub2{left:5%;bottom:7%;width:56%}
+  /* l1: face centered, text above, full width */
+  .sketch.l1 .face{left:50%;transform:translateX(-50%);top:36%;width:24%;height:42%}
+  .sketch.l1 .hook{left:6%;right:6%;top:7%;width:auto;text-align:center;font-size:clamp(17px,6.6vw,26px)}
+  .sketch.l1 .sub2{left:6%;right:6%;bottom:5%;width:auto;text-align:center}
+  /* l2: face fills the right edge, bigger text on the left */
+  .sketch.l2 .face{right:0;top:8%;width:42%;height:84%;border-radius:10px 0 0 10px}
+  .sketch.l2 .hook{left:4%;top:50%;transform:translateY(-50%);width:52%;font-size:clamp(21px,8.2vw,34px)}
+  .sketch.l2 .sub2{left:4%;bottom:7%;width:52%}
+  /* l3: face left, text right */
+  .sketch.l3 .face{left:5%;top:16%;width:33%;height:66%}
+  .sketch.l3 .hook{right:5%;top:50%;transform:translateY(-50%);width:56%}
+  .sketch.l3 .sub2{right:5%;bottom:7%;width:56%}
+  /* l4: face lower left, text upper right */
+  .sketch.l4 .face{left:5%;bottom:6%;width:30%;height:50%}
+  .sketch.l4 .hook{right:5%;top:7%;width:60%}
+  .sketch.l4 .sub2{right:5%;bottom:7%;width:60%}
   .kv{display:flex;gap:8px;font-size:14px;margin-bottom:6px;align-items:flex-start}
   .kv b{color:var(--gold);font-weight:700;min-width:74px;flex-shrink:0}
   .kv span{color:#ded8e2;flex:1}
@@ -377,9 +391,11 @@ var EXPRS = [
   "وشك مركز ومبتسم بصة صغيرة، كأنك بتقول \"شوفت؟\""
 ];
 var LAYOUTS = [
-  "وشك على يمين الكادر بحجم كبير، والكلام على الشمال بحجم تقيل",
-  "وشك في النص والكلام فوقه سطرين، والكلام يغطي على الحيطة",
-  "وشك مالّي يمين الكادر لآخر الحدود، والكلام على الشمال بخط 3D تقيل"
+  {cls:"l0", desc:"وشك على يمين الكادر بحجم كبير، والكلام على الشمال في النص"},
+  {cls:"l1", desc:"وشك في نص الكادر، والكلام فوقه سطرين عريضين على العرض كله"},
+  {cls:"l2", desc:"وشك مالّي يمين الكادر لآخر الحدود، والكلام على الشمال بخط تقيل أكبر"},
+  {cls:"l3", desc:"وشك على شمال الكادر، والكلام على اليمين في النص"},
+  {cls:"l4", desc:"وشك في الجزء اللي تحت على الشمال، والكلام فوقه على اليمين"}
 ];
 
 /* ============ helpers ============ */
@@ -399,6 +415,13 @@ function shortIdea(s){
   var w = s.split(" ");
   if(w.length<=6) return s;
   return w.slice(0,6).join(" ")+"..";
+}
+function topicLine(idea){
+  var s = idea.replace(/^(رياكت|رد فعل|react)\s+(على|علي|عن)\s+/i,"");
+  s = s.split(/\s+(عشان|علشان|بسبب)\s+/)[0];
+  var w = s.split(/\s+/);
+  if(w.length>6) s = w.slice(0,6).join(" ");
+  return s.replace(/[.،,]+$/,"").trim();
 }
 function detect(idea){
   var best=null,bestScore=0;
@@ -427,11 +450,12 @@ function makeTitles(idea,cat,seed){
   // his register: about a type of people / "الفترة دي"
   pushUnique(out,"النوع ده من "+ty[0]+" "+tails[0]);
   pushUnique(out,p[0]+" اللي "+ac[0]);
-  pushUnique(out,idea+" — وده اللي محدش بيقوله");
+  var topic = topicLine(idea);
+  pushUnique(out,"الكلام عن "+topic+" — وده اللي محدش بيقوله");
   pushUnique(out,p[1]+" الفترة الأخيرة "+verdicts[0]);
   pushUnique(out,"شوفوا "+p[2]+" بتعمل إيه عشان "+go[0]);
   pushUnique(out,"اللي بيقولك \""+qu[0]+"\"");
-  pushUnique(out,idea+".. شوفوا الناس وصلت لإيه");
+  pushUnique(out,topic+".. شوفوا الناس وصلت لإيه");
   pushUnique(out,th[0]+" الفترة دي بقى شكله غريب");
   pushUnique(out,"في ناس بتقول إن "+th[1]+" حاجة عادية");
   pushUnique(out,"كل اللي بيعمل كده عشان "+go[1]+".. آخرهم إيه؟");
@@ -465,7 +489,8 @@ function makeThumbs(idea,cat,seed){
       expr:expr,
       scene:scene,
       prop:prop,
-      layout:layout,
+      layout:layout.desc,
+      layoutCls:layout.cls,
       why:"نص تقيل قصير + وش حقيقي بتعبير واضح، من غير رسم ولا نيون. الفكرة كلها تتحس من الصورة لوحدها."
     });
   }
@@ -538,16 +563,17 @@ function render(idea){
   thumbs.forEach(function(t){
     var card=document.createElement("div"); card.className="thumb";
 
-    var sk=document.createElement("div"); sk.className="sketch";
+    var sk=document.createElement("div"); sk.className="sketch "+t.layoutCls;
     var bg=document.createElement("div"); bg.className="bg";
     bg.style.background="linear-gradient(135deg,"+tint[0]+","+tint[1]+")";
     var face=document.createElement("div"); face.className="face"; face.textContent="وشك هنا";
     var hook=document.createElement("div"); hook.className="hook"; hook.textContent=t.hook;
     var sub=document.createElement("div"); sub.className="sub2"; sub.textContent=t.sub;
-    var tag=document.createElement("div"); tag.className="tag"; tag.textContent="سكتش التكوين";
     var vg=document.createElement("div"); vg.className="vign";
-    sk.appendChild(bg); sk.appendChild(vg); sk.appendChild(face); sk.appendChild(hook); sk.appendChild(sub); sk.appendChild(tag);
+    sk.appendChild(bg); sk.appendChild(vg); sk.appendChild(face); sk.appendChild(hook); sk.appendChild(sub);
     card.appendChild(sk);
+    var cap=document.createElement("div"); cap.className="cap"; cap.textContent="سكتش التكوين — مش التصميم النهائي";
+    card.appendChild(cap);
 
     function kv(k,v){
       var d=document.createElement("div"); d.className="kv";
